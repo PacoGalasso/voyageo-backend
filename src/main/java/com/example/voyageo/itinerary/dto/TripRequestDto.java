@@ -1,41 +1,37 @@
 package com.example.voyageo.itinerary.dto;
 
-
 import jakarta.validation.constraints.*;
-
+import java.time.LocalDate;
 import java.util.List;
 
 public record TripRequestDto(
 
-        @NotBlank @Size(min = 2)
+        @NotBlank
+        @Size(min = 2)
         String city,
 
+        @NotBlank
         String country,
 
-        @NotBlank
-        String startDateIso,
+        @NotNull
+        LocalDate startDateIso,
 
-        @NotBlank
-        String endDateIso,
+        @NotNull
+        LocalDate endDateIso,
 
-        @Min(1) @Max(14)
+        @Min(1)
         int durationDays,
 
-        @Min(1) @Max(20)
+        @Min(1)
         int travelers,
 
-        @NotEmpty
         List<String> tripTypes,
 
-        @NotBlank
         String budget,
 
-        @NotBlank
         String wakeUpTime,
 
-        @NotBlank
         String pacePreference,
 
         boolean mobilityRestrictions
-) {
-}
+) {}

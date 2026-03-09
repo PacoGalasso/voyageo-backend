@@ -1,16 +1,13 @@
 package com.example.voyageo.itinerary;
 
-import com.example.voyageo.itinerary.dto.TripRequestDto;
-import com.example.voyageo.itinerary.dto.TripResponseDto;
+import com.example.voyageo.itinerary.client.OpenAiClient;
+import com.example.voyageo.itinerary.dto.*;
+import com.example.voyageo.itinerary.exception.ItineraryGenerationException;
 import org.springframework.stereotype.Service;
 
-/**
- * Service "orchestrateur".
- * Il ne connaît pas HTTP, ni Angular.
- * Il demande juste au client IA de générer une réponse.
- */
 @Service
 public class ItineraryService {
+
     private final OpenAiClient openAiClient;
 
     public ItineraryService(OpenAiClient openAiClient) {
@@ -18,6 +15,14 @@ public class ItineraryService {
     }
 
     public TripResponseDto generate(TripRequestDto request) {
-        return openAiClient.generateItinerary(request);
+
+        try {
+
+            return openAiClient.generateItinerary(request);
+
+        } catch (Exception e) {
+
+            throw new ItineraryGenerationException("Failed to generate itinerary", e);
+        }
     }
 }

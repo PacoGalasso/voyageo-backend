@@ -1,26 +1,26 @@
 package com.example.voyageo.itinerary;
 
-
-import com.example.voyageo.itinerary.dto.TripRequestDto;
-import com.example.voyageo.itinerary.dto.TripResponseDto;
+import com.example.voyageo.itinerary.dto.*;
 import jakarta.validation.Valid;
-import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(value = "/api/itinerary", produces = MediaType.APPLICATION_JSON_VALUE)
-@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/api/itinerary")
 public class ItineraryController {
 
-    private final ItineraryService itineraryService;
+    private final ItineraryService service;
 
-    public ItineraryController(ItineraryService itineraryService) {
-        this.itineraryService = itineraryService;
+    public ItineraryController(ItineraryService service) {
+        this.service = service;
     }
 
-    @PostMapping(value = "/generate", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public TripResponseDto generate(@Valid @RequestBody TripRequestDto request) {
-        return itineraryService.generate(request);
+    @PostMapping("/generate")
+    public ResponseEntity<TripResponseDto> generate(
+            @Valid @RequestBody TripRequestDto request) {
+
+        TripResponseDto response = service.generate(request);
+
+        return ResponseEntity.status(201).body(response);
     }
 }
-
